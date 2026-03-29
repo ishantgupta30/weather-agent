@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  weather-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      # Set your Gemini API key:
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+      - AGENT_MODEL=gemini-2.0-flash
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+    restart: unless-stopped

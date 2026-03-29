@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+httpx
+google-adk[extensions]
+litellm>=1.75.5
+mcp
+pydantic
